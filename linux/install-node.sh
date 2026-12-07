@@ -18,3 +18,6 @@ nvm alias default 24.12.0
 nvm use default
 corepack enable
 corepack prepare pnpm@latest --activate
+
+echo "--- Reloading Terminal ---"
+source ~/.bashrc

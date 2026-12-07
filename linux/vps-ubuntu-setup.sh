@@ -46,6 +46,16 @@ fi
 echo "--- Installing Nginx and Certbot ---"
 sudo apt install -y nginx certbot python3-certbot-nginx
 
+# Hide Nginx version in response headers
+NGINX_CONF="/etc/nginx/nginx.conf"
+if grep -q '# *server_tokens off;' "$NGINX_CONF"; then
+  sudo sed -i 's/# *server_tokens off;/server_tokens off;/' "$NGINX_CONF"
+  echo "server_tokens off uncommented in nginx.conf"
+elif ! grep -q 'server_tokens off;' "$NGINX_CONF"; then
+  sudo sed -i '/http {/a\    server_tokens off;' "$NGINX_CONF"
+  echo "server_tokens off added to nginx.conf"
+fi
+
 echo "--- Configuring Firewall ---"
 sudo ufw allow 'Nginx Full'
 

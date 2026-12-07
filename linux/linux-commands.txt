@@ -24,3 +24,7 @@ set utc: sudo timedatectl set-timezone America/Sao_Paulo
 # Backup
 date_now=$(date +'%m/%d/%Y')
 sudo zip -R "backup_${date_now}.zip" repositories/ && sudo mv backup_* /mnt/d/Linux/Backups
+
+# Exec ubuntu script from github
+
+curl -fsSL https://raw.githubusercontent.com/e-farias/ToolBox/main/linux/install-node.sh | bash
